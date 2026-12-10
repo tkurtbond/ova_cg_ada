@@ -1,10 +1,10 @@
-with Ada.Characters.Handling;
 with Ada.Exceptions;
 with Ada.IO_Exceptions;
 with Ada.Strings.Fixed;
 with Ada.Unchecked_Deallocation;
 with Libfyaml.Documents.Streams;
 with Libfyaml.Nodes;
+with Ova_Fmt.Utf8_Case;
 
 package body Ova_Cg.Character is
 
@@ -52,9 +52,10 @@ package body Ova_Cg.Character is
       return S (First .. Last);
    end Trim;
 
-   --  Folded as ova_fmt sorts: Ada.Characters.Handling.To_Lower.
+   --  Folded as ova_fmt sorts: lowered as UTF-8 (Ova_Fmt.Utf8_Case,
+   --  ova_fmt's PLAN.md §9 item 11).
    function Fold (S : Unbounded_String) return String is
-     (Ada.Characters.Handling.To_Lower (To_String (S)));
+     (Ova_Fmt.Utf8_Case.Lower (To_String (S)));
 
    --  I in decimal, with a leading "-" if negative and no blanks.
    function Image (I : Integer) return String is
@@ -65,7 +66,7 @@ package body Ova_Cg.Character is
    --  Whether Name, or Name and Detail as "Name (detail)", is Target,
    --  ignoring case.
    function Names (Name, Detail, Target : Unbounded_String) return Boolean is
-      T : constant String := Ada.Characters.Handling.To_Lower (Trim (To_String (Target)));
+      T : constant String := Ova_Fmt.Utf8_Case.Lower (Trim (To_String (Target)));
       Full : Unbounded_String := Name;
    begin
       if Length (Detail) > 0 then
