@@ -82,9 +82,11 @@ make print-VAR       # show a makefile variable
   `~/Repos/RPG/Tools/ova_fmt`, to try a change there). Change ova_fmt
   in its own repo, never by copying; the submodule moves to a new
   ova_fmt commit only once that commit is pushed.
-- **Don't modify the library repos** (fltkada, alibfyaml, arg_parser,
-  ova_fmt) without the user's go-ahead. A change one needs is made and
-  tested in its own repo.
+- **Don't modify the library repos** (fltkada, alibfyaml, arg_parser)
+  **or ova_fmt** without the user's go-ahead. ova_fmt is a program,
+  not a library: this repo uses it as a submodule through its library
+  project. A change any of them needs is made and tested in its own
+  repo.
 - **Don't run `make install` with the default `PREFIX` unless asked.**
 - **A shell check's own mistakes look like the program's**: `env` takes
   its options before its assignments (`env -u TMUX DISPLAY= ...`).
